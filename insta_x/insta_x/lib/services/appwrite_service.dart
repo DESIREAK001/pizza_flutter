@@ -35,7 +35,7 @@ class AppwriteService {
   }
   
   Future<models.Session> signIn(String email, String password) async {
-    return await _account.createEmailSession(
+    return await _account.createEmailPasswordSession(
       email: email,
       password: password,
     );
@@ -89,15 +89,14 @@ class AppwriteService {
     return result;
   }
   
-  Future<models.File> uploadImage(String path, String fileName) async {
-    final inputFile = InputFile(path: path, filename: fileName);
+Future<models.File> uploadImage(String path, String fileName) async {
+    final inputFile = InputFile.fromPath(path: path, filename: fileName);
     return await _storage.createFile(
       bucketId: Environment.imagesBucketId,
       fileId: ID.unique(),
       file: inputFile,
     );
-  }
-  
+  }  
   // Real-time updates - FIXED VERSION
   void subscribeToPosts(void Function(RealtimeMessage) callback) {
     _realtime.subscribe([
